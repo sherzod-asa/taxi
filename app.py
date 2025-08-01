@@ -1,0 +1,15 @@
+import os
+import logging
+from flask import Flask
+
+# Configure logging
+logging.basicConfig(level=logging.DEBUG)
+
+# Create Flask app
+app = Flask(__name__)
+app.secret_key = os.environ.get("SESSION_SECRET", "dev-secret-key-for-testing")
+
+# Import routes
+from routes import *
+
+
